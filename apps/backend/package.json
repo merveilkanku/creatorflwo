@@ -1,0 +1,28 @@
+{
+  "name": "@creatorflow/backend",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "node -e \"const fs=require('fs'),cp=require('child_process');const p=['../../packages/shared/tsconfig.json','packages/shared/tsconfig.json'].find((x)=>fs.existsSync(x));if(p)cp.execSync('npx tsc -p '+p,{stdio:'inherit'});\" && tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@creatorflow/shared": "file:../../packages/shared",
+    "@supabase/supabase-js": "^2.119.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.12",
+    "@types/uuid": "^9.0.8",
+    "tsx": "^4.10.5",
+    "typescript": "^5.4.5"
+  }
+}

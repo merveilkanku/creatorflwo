@@ -1,0 +1,29 @@
+{
+  "name": "creatorflow-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CreatorFlow AI - Platforme SaaS de création et distribution de contenu multi-réseaux assistée par IA",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=packages/shared",
+    "build:backend": "npm run build --workspace=apps/backend",
+    "build:frontend": "npm run build --workspace=apps/frontend",
+    "build": "npm run build:shared && npm run build:backend && npm run build:frontend",
+    "dev": "npm run dev --workspace=apps/frontend",
+    "dev:backend": "npm run dev --workspace=apps/backend",
+    "start": "npm run start --workspace=apps/backend"
+  },
+  "keywords": [
+    "creatorflow",
+    "saas",
+    "ai",
+    "content-creation",
+    "social-media",
+    "automation"
+  ],
+  "author": "CreatorFlow Team",
+  "license": "UNLICENSED"
+}
